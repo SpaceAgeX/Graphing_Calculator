@@ -1,0 +1,128 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Fonts/Roboto.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Assets/Text_back.png" type="Texture" id=2]
+[ext_resource path="res://UI.gd" type="Script" id=3]
+[ext_resource path="res://Fonts/Roboto-Regular.ttf" type="DynamicFontData" id=4]
+[ext_resource path="res://Shapes/Size.gd" type="Script" id=5]
+
+[sub_resource type="DynamicFont" id=1]
+size = 29
+font_data = ExtResource( 4 )
+
+[node name="UI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 3 )
+
+[node name="Coordinates" type="NinePatchRect" parent="."]
+margin_left = -1.0
+margin_top = 601.0
+margin_right = 127.0
+margin_bottom = 641.0
+rect_pivot_offset = Vector2( -266, -258 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Coordinates"]
+margin_right = 128.0
+margin_bottom = 40.0
+custom_fonts/font = ExtResource( 1 )
+text = "(0,0)"
+align = 1
+
+[node name="Points" type="NinePatchRect" parent="."]
+margin_left = 512.0
+margin_top = 534.0
+margin_right = 640.0
+margin_bottom = 640.0
+rect_pivot_offset = Vector2( -266, -258 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="Slider" type="HSlider" parent="Points"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = -28.0
+margin_right = 116.0
+margin_bottom = -12.0
+min_value = 3.0
+max_value = 10.0
+value = 3.0
+
+[node name="SpinBox" type="SpinBox" parent="Points"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = -60.0
+margin_right = 82.0
+margin_bottom = -36.0
+min_value = 3.0
+max_value = 10.0
+value = 3.0
+
+[node name="Label" type="Label" parent="Points"]
+margin_left = 8.0
+margin_top = 6.0
+margin_right = 126.0
+margin_bottom = 42.0
+custom_fonts/font = SubResource( 1 )
+text = "Points"
+
+[node name="Size" type="NinePatchRect" parent="."]
+margin_left = 385.0
+margin_top = 534.0
+margin_right = 513.0
+margin_bottom = 640.0
+rect_pivot_offset = Vector2( -266, -258 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+script = ExtResource( 5 )
+
+[node name="SizeSlider" type="HSlider" parent="Size"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = -28.0
+margin_right = 116.0
+margin_bottom = -12.0
+min_value = 1.0
+max_value = 300.0
+value = 100.0
+
+[node name="SpinBox" type="SpinBox" parent="Size"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = -60.0
+margin_right = 82.0
+margin_bottom = -36.0
+min_value = 1.0
+max_value = 300.0
+value = 100.0
+
+[node name="Label" type="Label" parent="Size"]
+margin_left = 8.0
+margin_top = 6.0
+margin_right = 126.0
+margin_bottom = 42.0
+custom_fonts/font = SubResource( 1 )
+text = "Size"
+
+[connection signal="value_changed" from="Points/Slider" to="." method="_on_Slider_value_changed"]
+[connection signal="value_changed" from="Points/SpinBox" to="." method="_on_SpinBox_value_changed"]
+[connection signal="value_changed" from="Size/SizeSlider" to="Size" method="_on_Slider_value_changed"]
+[connection signal="value_changed" from="Size/SpinBox" to="Size" method="_on_SpinBox_value_changed"]

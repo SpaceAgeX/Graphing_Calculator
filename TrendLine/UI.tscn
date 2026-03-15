@@ -1,0 +1,197 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Fonts/Roboto.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Assets/Text_back.png" type="Texture" id=2]
+[ext_resource path="res://TrendLine/UI.gd" type="Script" id=3]
+[ext_resource path="res://Assets/TableTop.png" type="Texture" id=4]
+[ext_resource path="res://TrendLine/Orderd Pair.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Fonts/Roboto-Regular.ttf" type="DynamicFontData" id=6]
+
+[sub_resource type="DynamicFont" id=2]
+size = 20
+font_data = ExtResource( 6 )
+
+[sub_resource type="DynamicFont" id=1]
+size = 36
+font_data = ExtResource( 6 )
+
+[node name="UI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -572, -172 )
+script = ExtResource( 3 )
+
+[node name="Coordinates" type="NinePatchRect" parent="."]
+margin_left = -1.0
+margin_top = 601.0
+margin_right = 127.0
+margin_bottom = 641.0
+rect_pivot_offset = Vector2( -266, -258 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Coordinates"]
+margin_right = 128.0
+margin_bottom = 40.0
+custom_fonts/font = ExtResource( 1 )
+text = "(0,0)"
+align = 1
+
+[node name="Equation" type="NinePatchRect" parent="."]
+margin_left = 1.0
+margin_top = 1.0
+margin_right = 245.0
+margin_bottom = 41.0
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Equation"]
+margin_left = 5.0
+margin_top = -1.0
+margin_right = 245.0
+margin_bottom = 39.0
+custom_fonts/font = ExtResource( 1 )
+text = "f(x)=mx + b"
+
+[node name="Stats" type="NinePatchRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -281.0
+margin_right = -1.0
+margin_bottom = 150.0
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="StandardDeviation" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 6.0
+margin_right = 240.0
+margin_bottom = 30.0
+custom_fonts/font = SubResource( 2 )
+text = "StanDeviation: (x, y)"
+
+[node name="Correlation" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 30.0
+margin_right = 240.0
+margin_bottom = 54.0
+custom_fonts/font = SubResource( 2 )
+text = "Correlation:"
+
+[node name="Varience" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 52.0
+margin_right = 240.0
+margin_bottom = 76.0
+custom_fonts/font = SubResource( 2 )
+text = "Varience: (x, y)"
+
+[node name="Average" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 73.0
+margin_right = 240.0
+margin_bottom = 97.0
+custom_fonts/font = SubResource( 2 )
+text = "Average: (x, y)"
+
+[node name="Slope" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 98.0
+margin_right = 240.0
+margin_bottom = 122.0
+custom_fonts/font = SubResource( 2 )
+text = "Slope: "
+
+[node name="Y_Int" type="Label" parent="Stats"]
+margin_left = 6.0
+margin_top = 120.0
+margin_right = 240.0
+margin_bottom = 144.0
+custom_fonts/font = SubResource( 2 )
+text = "Y Intercept: "
+
+[node name="PopupPanel" type="PopupPanel" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -228.0
+margin_top = -220.0
+margin_right = 228.0
+margin_bottom = 280.0
+
+[node name="Bg" type="NinePatchRect" parent="PopupPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -224.0
+margin_top = -246.0
+margin_right = 224.0
+margin_bottom = 246.0
+rect_pivot_offset = Vector2( -266, -258 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 64, 64 )
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 6
+
+[node name="Sprite" type="Sprite" parent="PopupPanel/Bg"]
+position = Vector2( 225, 22 )
+scale = Vector2( 1.023, 1 )
+texture = ExtResource( 4 )
+
+[node name="X-Axis" type="Label" parent="PopupPanel/Bg"]
+margin_left = 5.0
+margin_right = 225.0
+margin_bottom = 43.0
+custom_fonts/font = SubResource( 1 )
+text = "X-Axis"
+align = 1
+
+[node name="Y-Axis" type="Label" parent="PopupPanel/Bg"]
+margin_left = 227.0
+margin_right = 447.0
+margin_bottom = 43.0
+custom_fonts/font = SubResource( 1 )
+text = "Y-Axis"
+align = 1
+
+[node name="Orderd Pair1" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 70 )
+
+[node name="Orderd Pair2" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 126 )
+
+[node name="Orderd Pair3" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 182 )
+
+[node name="Orderd Pair4" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 238 )
+
+[node name="Orderd Pair5" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 294 )
+
+[node name="Orderd Pair6" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 350 )
+
+[node name="Orderd Pair7" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 406 )
+
+[node name="Orderd Pair8" parent="PopupPanel" instance=ExtResource( 5 )]
+position = Vector2( 229, 462 )
+
+[editable path="PopupPanel/Orderd Pair1"]
